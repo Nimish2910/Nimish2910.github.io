@@ -526,6 +526,8 @@
   @keyframes blink{50%{opacity:0}}
 
 </style>
+<link rel="stylesheet" href="assets/responsive.css" />
+<script src="assets/navigation.js" defer></script>
 </head>
 <body>
 
@@ -540,10 +542,11 @@
 </div>
 
 <!-- NAV -->
-<nav class="nav" id="nav">
+<nav class="nav" id="nav" aria-label="Main navigation">
   <div class="nav-inner">
     <div class="brand"><span class="dot"></span>Nimish Sabnis</div>
-    <ul>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" hidden>Menu <span aria-hidden="true">☰</span></button>
+    <ul id="nav-links">
       <li><a href="#about">About</a></li>
       <li><a href="work.html">Work</a></li>
       <li><a href="projects.html">Projects</a></li>
@@ -800,6 +803,7 @@
 
   /* ---------- cinematic hero scroll motion (Apple product-page style) ---------- */
   (function heroMotion(){
+    if (matchMedia("(max-width: 860px), (prefers-reduced-motion: reduce)").matches) return;
     const hero = document.getElementById('top');
     if(!hero) return;
     const photo = hero.querySelector('.bg-photo');
