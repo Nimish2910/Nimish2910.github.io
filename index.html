@@ -530,6 +530,8 @@
 <script src="assets/navigation.js" defer></script>
 <link rel="stylesheet" href="assets/lab-shell.css" />
 <script src="assets/lab-loader.js" defer></script>
+<link rel="stylesheet" href="assets/scroll-motion.css" />
+<script src="assets/scroll-motion.js" defer></script>
 </head>
 <body>
 
@@ -814,44 +816,6 @@
   }
   window.addEventListener('scroll', updateNav, {passive:true});
   updateNav();
-
-  /* ---------- cinematic hero scroll motion (Apple product-page style) ---------- */
-  (function heroMotion(){
-    if (matchMedia("(max-width: 860px), (prefers-reduced-motion: reduce)").matches) return;
-    const hero = document.getElementById('top');
-    if(!hero) return;
-    const photo = hero.querySelector('.bg-photo');
-    const inner = hero.querySelector('.hero-inner');
-    const soc = hero.querySelector('.soc');
-    let ticking = false;
-    function apply(){
-      const h = hero.offsetHeight;
-      const p = Math.min(1, Math.max(0, window.scrollY / h));
-      if(photo) photo.style.transform = `scale(${1.08 + p*0.14}) translateY(${p*-30}px)`;
-      if(inner) { inner.style.transform = `translateY(${p*60}px)`; inner.style.opacity = 1 - p*1.15; }
-      if(soc) soc.style.transform = `scale(${1 + p*0.05})`;
-      ticking = false;
-    }
-    window.addEventListener('scroll', ()=>{ if(!ticking){ requestAnimationFrame(apply); ticking = true; } }, {passive:true});
-    apply();
-  })();
-
-  /* ---------- reveal on scroll ---------- */
-  const io = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target);} });
-  }, {threshold:.15});
-  const revealEls = document.querySelectorAll('.reveal');
-  revealEls.forEach(el=>io.observe(el));
-  // safety net: IO can silently never fire in some environments (tab throttling, etc).
-  // immediately reveal anything already in/near the viewport, then force-reveal everything after a short delay.
-  function forceRevealInViewport(){
-    revealEls.forEach(el=>{
-      const r = el.getBoundingClientRect();
-      if(r.top < innerHeight && r.bottom > 0) el.classList.add('on');
-    });
-  }
-  forceRevealInViewport();
-  setTimeout(()=>revealEls.forEach(el=>el.classList.add('on')), 1200);
 
   /* ---------- SoC die-shot animation ---------- */
   (function soc(){

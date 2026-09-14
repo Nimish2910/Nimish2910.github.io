@@ -1,0 +1,15 @@
+/* Content is readable by default, including when JavaScript is unavailable. */
+.reveal, .reveal.on { opacity:1; transform:none; transition:none; }
+.scroll-reveal {
+  opacity:var(--scroll-opacity,1);
+  transform:translate3d(0,var(--scroll-shift,0px),0);
+  transition:none;
+}
+/* These overrides only affect the homepage. Interactive hero content stays still. */
+.hero .bg-photo { transform:scale(1.08) translate3d(0,var(--photo-shift,0px),0); }
+.interlude::before { transform:scale(1.06) translate3d(0,var(--coast-shift,0px),0); }
+@media(prefers-reduced-motion:reduce) {
+  .scroll-reveal { opacity:1 !important; transform:none !important; }
+  .hero .bg-photo, .interlude::before { transform:none !important; }
+}
+@media print { .scroll-reveal { opacity:1 !important; transform:none !important; } }
