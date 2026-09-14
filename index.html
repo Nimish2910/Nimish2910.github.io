@@ -528,6 +528,8 @@
 </style>
 <link rel="stylesheet" href="assets/responsive.css" />
 <script src="assets/navigation.js" defer></script>
+<link rel="stylesheet" href="assets/lab-shell.css" />
+<script src="assets/lab-loader.js" defer></script>
 </head>
 <body>
 
@@ -581,6 +583,10 @@
       </div>
     </div>
 
+    <div class="lab-shell" id="bringup-lab" role="region" aria-label="Bring-up Lab">
+    <div class="lab-teaser" id="lab-teaser">
+      <div class="lab-teaser-title">BRING-UP LAB</div>
+      <p class="lab-teaser-sub">An interactive hardware challenge · simulated MCU + FPGA board</p>
     <!-- SoC die-shot -->
     <div class="soc reveal d4" aria-hidden="true">
       <span class="corner tl mono">SoC · ARMv8 · 4-core</span>
@@ -655,6 +661,14 @@
       </svg>
     </div>
 
+      <div class="lab-teaser-bottom">
+        <p>The board is yours. Bring it to life.<small>Flash. Investigate. Verify.</small></p>
+        <button type="button" class="lab-enter" id="lab-enter" hidden>Enter the lab →</button>
+      </div>
+      <p class="lab-load-status" id="lab-load-status" role="status"></p>
+      <noscript><p class="lab-teaser-sub">Enable JavaScript to explore the optional lab.</p></noscript>
+    </div>
+    </div>
     <div class="hero-foot reveal d4">
       <a class="btn primary" href="projects.html">See the work <span class="arr">→</span></a>
       <a class="btn ghost" href="https://github.com/Nimish2910" target="_blank" rel="noopener">GitHub ↗</a>
@@ -878,7 +892,9 @@
 
     // Clock pulse - block activation
     let tick = 0;
+    const animate = () => !document.hidden && !matchMedia("(prefers-reduced-motion: reduce)").matches && !document.querySelector(".lab-active") && svg.getBoundingClientRect().bottom > 0;
     function pulse(){
+      if(!animate()) return;
       // pick a random block to "activate"
       const i = Math.floor(Math.random()*blocks.length);
       const rect = blocks[i].querySelector('rect');
@@ -892,6 +908,7 @@
     const clk = svg.querySelector('#clk');
     let cx = 145;
     function clkTick(){
+      if(!animate()) { setTimeout(clkTick, 500); return; }
       cx += 5;
       if(cx > 790) cx = 145;
       clk.setAttribute('cx', cx);
@@ -920,6 +937,7 @@
       ps.push({el:c, r: routes[i%routes.length], t: Math.random(), v: 0.004 + Math.random()*0.006});
     }
     function tickPackets(){
+      if(!animate()) { setTimeout(tickPackets, 500); return; }
       for(const p of ps){
         p.t += p.v;
         if(p.t>1){ p.t = 0; p.r = routes[Math.floor(Math.random()*routes.length)]; }
